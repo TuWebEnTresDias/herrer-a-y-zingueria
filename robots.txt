@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://tuwebentresdias.github.io/herrer-a-y-zingueria/sitemap.xml
+Sitemap: https://rgconstruccionesweb.com/sitemap.xml
