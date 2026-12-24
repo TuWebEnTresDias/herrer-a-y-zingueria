@@ -204,8 +204,12 @@ h1, h2 { font-family: "Arial", "Segoe UI", sans-serif; font-weight: 780; letter-
 .floating-whatsapp:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 17px 35px rgba(7,30,26,.3); }
 .floating-whatsapp svg { width: 27px; height: 27px; fill: currentColor; }
 
-[data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
-[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+[data-reveal] { opacity: 1; transform: none; }
+[data-reveal].is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal].is-visible { animation: rg-arrive .22s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rg-arrive { from { opacity: .93; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+}
 [data-delay="70"] { transition-delay: .07s; }
 [data-delay="80"] { transition-delay: .08s; }
 [data-delay="120"] { transition-delay: .12s; }
@@ -339,4 +343,14 @@ h1, h2 { font-family: "Arial", "Segoe UI", sans-serif; font-weight: 780; letter-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   [data-reveal] { opacity: 1; transform: none; }
+}
+
+
+/* UX: el contenido permanece visible incluso sin JavaScript. */
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.site-footer a:focus-visible { outline-color: var(--green); }
+@media (max-width: 760px) {
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .floating-whatsapp { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
 }
